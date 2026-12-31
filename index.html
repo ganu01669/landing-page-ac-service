@@ -748,7 +748,274 @@
         </div>
       </div>
     </section>
+
+    <!-- =========================================================
+         8. SECTION FORM PEMESANAN CEPAT (WHATSAPP INTEGRATED)
+         ========================================================= -->
+    <section id="pemesanan" class="py-5 section-spacing">
+      <div class="container">
+        <div class="booking-wrapper rounded-4 p-4 p-md-5 shadow-sm">
+          <div class="row g-5 align-items-center">
+            <!-- Left Info Column -->
+            <div class="col-lg-5 text-white">
+              <span class="badge bg-white bg-opacity-10 text-white rounded-pill px-3 py-2 fw-semibold mb-3" data-i18n="form_badge">
+                Jadwalkan Kunjungan
+              </span>
+              <h2 class="fw-extrabold mb-3" data-i18n="form_title">
+                Pesan Teknisi dalam Hitungan Detik
+              </h2>
+              <p class="text-white-75 mb-4" data-i18n="form_subtitle">
+                Isi formulir singkat di samping. Sistem kami akan menyusun detail pesanan otomatis dan menghubungkan Anda langsung ke WhatsApp Admin SejukPro.
+              </p>
+
+              <div class="d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3">
+                  <div class="booking-feature-icon rounded-3 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-clock-history"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold small" data-i18n="form_benefit_1_title">Konfirmasi Jadwal Instan</div>
+                    <div class="text-white-75 extra-small" data-i18n="form_benefit_1_desc">Admin membalas rata-rata kurang dari 5 menit</div>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                  <div class="booking-feature-icon rounded-3 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-cash-coin"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold small" data-i18n="form_benefit_2_title">Bayar Setelah Selesai</div>
+                    <div class="text-white-75 extra-small" data-i18n="form_benefit_2_desc">Tanpa uang muka (DP), aman dan bebas khawatir</div>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-center gap-3">
+                  <div class="booking-feature-icon rounded-3 d-flex align-items-center justify-content-center">
+                    <i class="bi bi-geo-alt"></i>
+                  </div>
+                  <div>
+                    <div class="fw-bold small" data-i18n="form_benefit_3_title">Jangkauan Jabodetabek</div>
+                    <div class="text-white-75 extra-small" data-i18n="form_benefit_3_desc">Teknisi tersebar di Jakarta, Bogor, Depok, Tangerang, Bekasi</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Form Column -->
+            <div class="col-lg-7">
+              <div class="bg-white rounded-4 p-4 p-sm-5 shadow">
+                <form id="bookingForm" novalidate>
+                  <div class="row g-3">
+                    <!-- Input Nama -->
+                    <div class="col-md-6">
+                      <label for="customerName" class="form-label fw-semibold small">
+                        <span data-i18n="label_name">Nama Lengkap</span> <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        class="form-control form-control-lg fs-6"
+                        id="customerName"
+                        name="customerName"
+                        placeholder="Contoh: Budi Santoso"
+                        data-i18n-placeholder="ph_name"
+                        autocomplete="name"
+                        required
+                      >
+                      <div class="invalid-feedback" id="nameError" data-i18n="err_name">
+                        Mohon isi nama lengkap Anda (minimal 3 karakter).
+                      </div>
+                    </div>
+
+                    <!-- Input Nomor WhatsApp -->
+                    <div class="col-md-6">
+                      <label for="customerPhone" class="form-label fw-semibold small">
+                        <span data-i18n="label_phone">Nomor WhatsApp Aktif</span> <span class="text-danger">*</span>
+                      </label>
+                      <input
+                        type="tel"
+                        class="form-control form-control-lg fs-6"
+                        id="customerPhone"
+                        name="customerPhone"
+                        placeholder="Contoh: 081234567890"
+                        data-i18n-placeholder="ph_phone"
+                        autocomplete="tel"
+                        required
+                      >
+                      <div class="invalid-feedback" id="phoneError" data-i18n="err_phone">
+                        Masukkan nomor WhatsApp yang valid (9–15 digit angka).
+                      </div>
+                    </div>
+
+                    <!-- Select Pilihan Layanan -->
+                    <div class="col-12">
+                      <label for="serviceType" class="form-label fw-semibold small">
+                        <span data-i18n="label_service">Pilihan Layanan</span> <span class="text-danger">*</span>
+                      </label>
+                      <select class="form-select form-select-lg fs-6" id="serviceType" name="serviceType" required>
+                        <option value="" selected disabled data-i18n="opt_placeholder">-- Pilih layanan yang dibutuhkan --</option>
+                        <option value="Cuci AC" data-i18n="opt_srv_1">Cuci AC Rutin (Rp75.000 / unit)</option>
+                        <option value="Paket Dingin Maksimal" data-i18n="opt_srv_2">Paket Dingin Maksimal — Cuci + Tambah Freon (Rp225.000)</option>
+                        <option value="Tambah / Isi Freon" data-i18n="opt_srv_3">Tambah / Isi Freon Saja (R32 / R410A / R22)</option>
+                        <option value="Bongkar Pasang AC" data-i18n="opt_srv_4">Bongkar Pasang AC (Rp350.000 / unit)</option>
+                        <option value="Perbaikan & Maintenance" data-i18n="opt_srv_5">Perbaikan Kerusakan &amp; Maintenance Rumah</option>
+                      </select>
+                      <div class="invalid-feedback" id="serviceError" data-i18n="err_service">
+                        Silakan pilih salah satu layanan terlebih dahulu.
+                      </div>
+                    </div>
+
+                    <!-- Textarea Alamat -->
+                    <div class="col-12">
+                      <label for="customerAddress" class="form-label fw-semibold small">
+                        <span data-i18n="label_address">Alamat Lengkap Kunjungan</span> <span class="text-danger">*</span>
+                      </label>
+                      <textarea
+                        class="form-control fs-6"
+                        id="customerAddress"
+                        name="customerAddress"
+                        rows="3"
+                        placeholder="Nama jalan, nomor rumah/blok, kelurahan, kecamatan, dan patokan lokasi..."
+                        data-i18n-placeholder="ph_address"
+                        autocomplete="street-address"
+                        required
+                      ></textarea>
+                      <div class="invalid-feedback" id="addressError" data-i18n="err_address">
+                        Mohon tuliskan alamat lengkap agar teknisi mudah menemukan lokasi Anda.
+                      </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="col-12 pt-2">
+                      <button type="submit" class="btn btn-accent-custom btn-lg w-100 py-3 fw-bold d-inline-flex align-items-center justify-content-center gap-2">
+                        <i class="bi bi-whatsapp fs-5"></i>
+                        <span data-i18n="form_submit_btn">Kirim Pesanan via WhatsApp</span>
+                      </button>
+                      <p class="text-center text-secondary extra-small mt-2 mb-0" data-i18n="form_privacy_note">
+                        Data Anda aman dan hanya digunakan untuk penjadwalan kunjungan teknisi SejukPro.
+                      </p>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- =========================================================
+       9. FOOTER LENGKAP
+       ========================================================= -->
+  <footer class="footer-section pt-5 pb-4 text-white">
+    <div class="container">
+      <div class="row g-4 pb-4 border-bottom border-light border-opacity-10">
+        <!-- Brand & Short Business Info -->
+        <div class="col-lg-4 col-md-6">
+          <a class="d-inline-flex align-items-center gap-2 text-decoration-none text-white fw-extrabold fs-4 mb-3" href="#beranda">
+            <span class="brand-icon d-inline-flex align-items-center justify-content-center rounded-3">
+              <i class="bi bi-snow2"></i>
+            </span>
+            <span>Sejuk<span class="text-accent-light">Pro</span></span>
+          </a>
+          <p class="text-white-75 small mb-3" data-i18n="footer_about">
+            Mitra terpercaya perawatan AC dan kenyamanan rumah tangga maupun ruang usaha Anda. Mengutamakan kejujuran diagnosa, kerapian kerja, dan jaminan garansi resmi 30 hari.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="social-icon rounded-3 d-inline-flex align-items-center justify-content-center" aria-label="WhatsApp SejukPro">
+              <i class="bi bi-whatsapp"></i>
+            </a>
+            <a href="#beranda" class="social-icon rounded-3 d-inline-flex align-items-center justify-content-center" aria-label="Instagram SejukPro">
+              <i class="bi bi-instagram"></i>
+            </a>
+            <a href="mailto:halo@sejukpro.id" class="social-icon rounded-3 d-inline-flex align-items-center justify-content-center" aria-label="Email SejukPro">
+              <i class="bi bi-envelope"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="col-lg-2 col-md-6 col-6">
+          <h3 class="h6 fw-bold text-white mb-3" data-i18n="footer_nav_title">Navigasi</h3>
+          <ul class="list-unstyled d-flex flex-column gap-2 small mb-0">
+            <li><a href="#beranda" class="footer-link" data-i18n="footer_nav_home">Beranda</a></li>
+            <li><a href="#layanan" class="footer-link" data-i18n="nav_services">Layanan</a></li>
+            <li><a href="#harga" class="footer-link" data-i18n="nav_pricing">Harga</a></li>
+            <li><a href="#testimoni" class="footer-link" data-i18n="nav_testimonials">Testimoni</a></li>
+            <li><a href="#faq" class="footer-link" data-i18n="nav_faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Operating Hours -->
+        <div class="col-lg-3 col-md-6 col-6">
+          <h3 class="h6 fw-bold text-white mb-3" data-i18n="footer_hours_title">Jam Operasional</h3>
+          <ul class="list-unstyled d-flex flex-column gap-2 small text-white-75 mb-0">
+            <li>
+              <strong class="text-white d-block" data-i18n="footer_days_1">Senin – Jumat</strong>
+              <span data-i18n="footer_time_1">08.00 – 20.00 WIB</span>
+            </li>
+            <li>
+              <strong class="text-white d-block" data-i18n="footer_days_2">Sabtu – Minggu &amp; Libur</strong>
+              <span data-i18n="footer_time_2">08.00 – 18.00 WIB</span>
+            </li>
+            <li class="pt-1">
+              <span class="badge bg-accent-solid rounded-pill px-2 py-1" data-i18n="footer_open_badge">
+                Buka Setiap Hari
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Contact & Fictional Address -->
+        <div class="col-lg-3 col-md-6">
+          <h3 class="h6 fw-bold text-white mb-3" data-i18n="footer_contact_title">Kantor &amp; Kontak</h3>
+          <ul class="list-unstyled d-flex flex-column gap-2 small text-white-75 mb-0">
+            <li class="d-flex align-items-start gap-2">
+              <i class="bi bi-geo-alt-fill text-accent-light mt-1"></i>
+              <span data-i18n="footer_address">Jl. Melati Raya No. 48, Kebayoran Baru, Jakarta Selatan 12160</span>
+            </li>
+            <li class="d-flex align-items-center gap-2">
+              <i class="bi bi-telephone-fill text-accent-light"></i>
+              <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="footer-link">+62 812-3456-7890</a>
+            </li>
+            <li class="d-flex align-items-center gap-2">
+              <i class="bi bi-envelope-fill text-accent-light"></i>
+              <a href="mailto:halo@sejukpro.id" class="footer-link">halo@sejukpro.id</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Copyright Bottom Bar -->
+      <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between pt-4 gap-2 small text-white-50">
+        <p class="mb-0" data-i18n="footer_copyright">
+          &copy; 2026 SejukPro Indonesia. Seluruh hak cipta dilindungi.
+        </p>
+        <p class="mb-0" data-i18n="footer_tagline">
+          Ahli Service AC &amp; Perawatan Rumah Bergaransi
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       10. FLOATING WHATSAPP BUTTON
+       ========================================================= -->
+  <a
+    href="https://wa.me/6281234567890?text=Halo%20SejukPro%2C%20saya%20ingin%20konsultasi%20dan%20pesan%20layanan%20service%20AC."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa d-inline-flex align-items-center justify-content-center shadow-lg"
+    aria-label="Chat WhatsApp SejukPro"
+    title="Chat WhatsApp SejukPro"
+    data-wa-direct
+    data-i18n-aria="floating_wa_label"
+  >
+    <i class="bi bi-whatsapp"></i>
+    <span class="floating-wa-tooltip d-none d-md-inline-block fw-semibold" data-i18n="floating_wa_tooltip">
+      Butuh Bantuan? Chat WA
+    </span>
+  </a>
 
   <!-- Bootstrap 5.3 Bundle JS (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
