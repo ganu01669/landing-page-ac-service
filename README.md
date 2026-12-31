@@ -104,6 +104,12 @@ Because this project uses standard static web technologies and CDN-hosted assets
 
 ---
 
+## Check on my GitHub Pages
+
+https://ganu01669.github.io/landing-page-ac-service/
+
+---
+
 ## License
 
 Created for portfolio and educational demonstration purposes. Feel free to customize the WhatsApp phone number (`WHATSAPP_NUMBER` in `assets/js/main.js`) and pricing packages for real SME deployments.
